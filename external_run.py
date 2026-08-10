@@ -3,7 +3,15 @@ import numpy as np
 
 from langchain_core.output_parsers import StrOutputParser
 
-from pipeline_X import check_X_relevance
+CHECK_PROMPT = None
+
+
+def check_X_relevance(conclusion_markdown, llmaz4, query):
+    relevance_check = (CHECK_PROMPT | llmaz4 | StrOutputParser()).invoke({
+        "user_query": query,
+        "response": conclusion_markdown,
+    })
+    return relevance_check
 
 
 # Short natural-language prototype per modality; the router scores the query against these.
